@@ -9,6 +9,7 @@ import {
   LinkedinIcon,
 } from "@/components/social-icons";
 import { mentors } from "@/data/content";
+import { tone } from "@/lib/tone";
 
 export function Mentors() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -16,8 +17,7 @@ export function Mentors() {
   const scroll = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
-    const amount = el.clientWidth * 0.8 * dir;
-    el.scrollBy({ left: amount, behavior: "smooth" });
+    el.scrollBy({ left: el.clientWidth * 0.8 * dir, behavior: "smooth" });
   };
 
   return (
@@ -28,18 +28,17 @@ export function Mentors() {
           eyebrow="Mentor"
           title={
             <>
-              Dibimbing langsung oleh{" "}
-              <span className="text-gradient">para medalis</span>
+              Ditemani <span className="highlight">para medalis</span>
             </>
           }
-          description="Belajar strategi menaklukkan soal sulit langsung dari mereka yang pernah berdiri di podium nasional dan internasional."
+          description="Belajar strategi langsung dari mereka yang pernah berdiri di podium nasional dan internasional — dan senang berbagi."
         />
         <div className="hidden gap-2 sm:flex">
           <button
             type="button"
             aria-label="Mentor sebelumnya"
             onClick={() => scroll(-1)}
-            className="grid h-11 w-11 place-items-center rounded-full glass text-foreground transition-colors hover:text-brand"
+            className="grid h-11 w-11 place-items-center rounded-full border border-foreground/15 bg-surface text-foreground transition-colors hover:text-clay-ink"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -47,7 +46,7 @@ export function Mentors() {
             type="button"
             aria-label="Mentor berikutnya"
             onClick={() => scroll(1)}
-            className="grid h-11 w-11 place-items-center rounded-full glass text-foreground transition-colors hover:text-brand"
+            className="grid h-11 w-11 place-items-center rounded-full border border-foreground/15 bg-surface text-foreground transition-colors hover:text-clay-ink"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -61,41 +60,39 @@ export function Mentors() {
         {mentors.map((mentor) => (
           <article
             key={mentor.name}
-            className="group relative w-[280px] shrink-0 snap-start overflow-hidden rounded-3xl p-px sm:w-[320px]"
+            className="w-[280px] shrink-0 snap-start rounded-3xl border border-border bg-surface p-6 transition-transform duration-200 hover:-translate-y-1 sm:w-[320px]"
           >
-            <div className="glass h-full rounded-3xl p-6 transition-transform duration-300 group-hover:-translate-y-1.5">
-              <div className="flex items-center gap-4">
-                <div
-                  className={`grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${mentor.accent} font-display text-xl font-bold text-white shadow-lg`}
+            <div className="flex items-center gap-4">
+              <div
+                className={`grid h-16 w-16 shrink-0 place-items-center rounded-2xl font-display text-xl font-semibold ${tone[mentor.tone].solid}`}
+              >
+                {mentor.initials}
+              </div>
+              <div>
+                <h3 className="font-display text-lg font-semibold">
+                  {mentor.name}
+                </h3>
+                <p className="text-sm text-muted">{mentor.field}</p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center gap-2 text-sm font-medium">
+              <Medal className="h-4 w-4 text-ochre" />
+              {mentor.achievement}
+            </div>
+            <p className="mt-1.5 text-sm text-muted">{mentor.university}</p>
+
+            <div className="mt-5 flex gap-2 border-t border-border pt-4 text-muted">
+              {[InstagramIcon, LinkedinIcon, GithubIcon].map((Icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  aria-label={`${mentor.name} sosial media`}
+                  className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 transition-colors hover:text-clay-ink"
                 >
-                  {mentor.initials}
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-semibold">
-                    {mentor.name}
-                  </h3>
-                  <p className="text-sm text-brand">{mentor.field}</p>
-                </div>
-              </div>
-
-              <div className="mt-5 flex items-center gap-2 text-sm font-medium">
-                <Medal className="h-4 w-4 text-amber-400" />
-                {mentor.achievement}
-              </div>
-              <p className="mt-1.5 text-sm text-muted">{mentor.university}</p>
-
-              <div className="mt-5 flex gap-2 border-t border-border pt-4 text-muted">
-                {[InstagramIcon, LinkedinIcon, GithubIcon].map((Icon, i) => (
-                  <a
-                    key={i}
-                    href="#"
-                    aria-label={`${mentor.name} sosial media`}
-                    className="grid h-9 w-9 place-items-center rounded-full bg-foreground/5 transition-colors hover:text-brand"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                ))}
-              </div>
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
             </div>
           </article>
         ))}

@@ -2,186 +2,191 @@
 
 import { motion } from "framer-motion";
 import {
-  Atom,
-  FlaskConical,
-  Sigma,
-  Sparkles,
-  Telescope,
-  TrendingUp,
+  BookOpenCheck,
+  CalendarDays,
+  CheckCircle2,
+  Medal,
+  Star,
+  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { heroStats } from "@/data/content";
 
-const floatItems = [
-  { Icon: Sigma, className: "left-[6%] top-[24%]", delay: 0 },
-  { Icon: Atom, className: "right-[8%] top-[18%]", delay: 1.2 },
-  { Icon: FlaskConical, className: "left-[12%] bottom-[18%]", delay: 0.6 },
-  { Icon: Telescope, className: "right-[10%] bottom-[22%]", delay: 1.8 },
+const points = [
+  "Mentor peraih medali OSN & internasional",
+  "Kelas interaktif + rekaman bisa diulang",
+  "Bank soal & try out dengan pembahasan",
 ];
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
-    >
-      {/* Animated aurora background */}
+    <section id="home" className="relative overflow-hidden pt-32 sm:pt-36">
+      {/* Soft warm shapes (no heavy blur/aurora) */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-grid opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-        <div className="animate-aurora absolute -top-32 left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-sky-500/30 blur-[120px]" />
-        <div className="animate-aurora absolute right-[5%] top-1/3 h-[28rem] w-[28rem] rounded-full bg-indigo-500/20 blur-[110px] [animation-delay:3s]" />
-        <div className="animate-aurora absolute bottom-0 left-[10%] h-[26rem] w-[26rem] rounded-full bg-cyan-400/20 blur-[110px] [animation-delay:6s]" />
+        <div className="absolute -right-24 -top-10 h-72 w-72 rounded-full bg-sage/10" />
+        <div className="absolute -left-20 top-40 h-64 w-64 rounded-full bg-clay/10" />
+        <div className="bg-dots absolute inset-x-0 bottom-0 h-40 opacity-40" />
       </div>
 
-      {/* Floating science glyphs */}
-      {floatItems.map(({ Icon, className, delay }, i) => (
-        <div
-          key={i}
-          className={`animate-float pointer-events-none absolute hidden md:block ${className}`}
-          style={{ animationDelay: `${delay}s` }}
-          aria-hidden
-        >
-          <div className="glass grid h-14 w-14 place-items-center rounded-2xl text-brand">
-            <Icon className="h-6 w-6" />
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          {/* Copy */}
+          <div>
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 rounded-full border border-clay/25 bg-clay/10 px-3 py-1 text-xs font-semibold text-clay-ink"
+            >
+              <Star className="h-3.5 w-3.5 fill-current" />
+              Pelatihan olimpiade sains untuk siswa Indonesia
+            </motion.span>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.05 }}
+              className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl"
+            >
+              Raih medali olimpiade,{" "}
+              <span className="highlight">nikmati prosesnya</span>.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12 }}
+              className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            >
+              Olimversal membimbing persiapan OSN/KSN-mu dengan cara yang hangat
+              dan terarah — ditemani mentor yang pernah berdiri di podium.
+            </motion.p>
+
+            <motion.ul
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.18 }}
+              className="mt-6 flex flex-col gap-2.5"
+            >
+              {points.map((p) => (
+                <li key={p} className="flex items-center gap-2.5 text-sm">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-sage" />
+                  <span className="text-foreground/85">{p}</span>
+                </li>
+              ))}
+            </motion.ul>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.24 }}
+              className="mt-8 flex flex-col gap-3 sm:flex-row"
+            >
+              <Button asChild size="lg">
+                <a href="#contact">Coba kelas gratis</a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href="#program">Lihat program</a>
+              </Button>
+            </motion.div>
           </div>
-        </div>
-      ))}
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          {/* Friendly class-card composition */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative mx-auto w-full max-w-md"
           >
-            <Badge>
-              <Sparkles className="h-3.5 w-3.5" />
-              Pelatihan Olimpiade Sains #1 di Indonesia
-            </Badge>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08 }}
-            className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl"
-          >
-            Platform Pelatihan Olimpiade Sains untuk{" "}
-            <span className="text-gradient">Juara Nasional</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.16 }}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-          >
-            Persiapkan diri menghadapi OSN/KSN bersama mentor peraih medali
-            nasional dan internasional. Belajar terstruktur, adaptif, dan
-            terbukti mencetak juara.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24 }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row"
-          >
-            <Button asChild size="lg">
-              <a href="#program">Mulai Belajar</a>
-            </Button>
-            <Button asChild variant="secondary" size="lg">
-              <a href="#bidang">Lihat Program</a>
-            </Button>
-          </motion.div>
-        </div>
-
-        {/* Dashboard mockup */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative mx-auto mt-16 max-w-5xl"
-        >
-          <div className="glass overflow-hidden rounded-3xl p-2 shadow-2xl shadow-blue-950/20">
-            <div className="rounded-[20px] bg-card/80 p-5 sm:p-7">
-              {/* Fake window chrome */}
-              <div className="mb-6 flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-red-400/70" />
-                <span className="h-3 w-3 rounded-full bg-amber-400/70" />
-                <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
-                <span className="ml-3 text-xs font-medium text-muted">
-                  dashboard.eduos.id
+            <div className="card-soft p-5">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-sage/15 text-sage-ink">
+                  <BookOpenCheck className="h-5 w-5" />
                 </span>
+                <div>
+                  <p className="font-display text-base font-semibold">
+                    Kelas Olimpiade Matematika
+                  </p>
+                  <p className="text-xs text-muted">Bab: Teori Bilangan · 12 sesi</p>
+                </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-3">
-                <div className="glass rounded-2xl p-5 sm:col-span-2">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-semibold">Progres Belajar</p>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400">
-                      <TrendingUp className="h-3.5 w-3.5" /> +18%
-                    </span>
-                  </div>
-                  <div className="mt-5 flex items-end gap-2">
-                    {[42, 58, 50, 72, 66, 88, 95].map((h, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ height: 0 }}
-                        animate={{ height: `${h}%` }}
-                        transition={{
-                          duration: 0.8,
-                          delay: 0.5 + i * 0.08,
-                          ease: "easeOut",
-                        }}
-                        className="w-full rounded-t-md bg-gradient-to-t from-sky-500/40 to-blue-500"
-                        style={{ minHeight: 8 }}
-                      />
-                    ))}
-                  </div>
-                  <p className="mt-4 text-xs text-muted">
-                    7 minggu menuju simulasi OSN
-                  </p>
+              <div className="mt-5">
+                <div className="flex items-center justify-between text-xs text-muted">
+                  <span>Progres kamu</span>
+                  <span className="font-semibold text-foreground">72%</span>
                 </div>
+                <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: "72%" }}
+                    transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
+                    className="h-full rounded-full bg-clay"
+                  />
+                </div>
+              </div>
 
-                <div className="flex flex-col gap-4">
-                  <div className="glass rounded-2xl p-5">
-                    <p className="text-xs text-muted">Skor Try Out</p>
-                    <p className="mt-1 font-display text-3xl font-bold text-gradient">
-                      94,5
-                    </p>
-                    <p className="mt-1 text-xs text-emerald-400">
-                      Peringkat 3 nasional
-                    </p>
+              <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+                {[
+                  { n: "1.284", l: "soal" },
+                  { n: "21 hari", l: "streak" },
+                  { n: "94,5", l: "skor TO" },
+                ].map((s) => (
+                  <div
+                    key={s.l}
+                    className="rounded-2xl border border-border bg-surface-2/60 px-2 py-3"
+                  >
+                    <p className="font-display text-lg font-semibold">{s.n}</p>
+                    <p className="text-[11px] text-muted">{s.l}</p>
                   </div>
-                  <div className="glass rounded-2xl p-5">
-                    <p className="text-xs text-muted">Soal Diselesaikan</p>
-                    <p className="mt-1 font-display text-3xl font-bold">1.284</p>
-                    <p className="mt-1 text-xs text-muted">Streak 21 hari 🔥</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
-          </div>
-        </motion.div>
 
-        {/* Statistics cards */}
-        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
+            {/* Floating mini cards */}
+            <motion.div
+              className="animate-float absolute -left-5 -top-5 hidden sm:block"
+              style={{ animationDelay: "0.4s" }}
+            >
+              <div className="card-soft flex items-center gap-2 px-3.5 py-2.5">
+                <Medal className="h-5 w-5 text-ochre" />
+                <span className="text-sm font-semibold">+3 medali bulan ini</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="animate-float absolute -bottom-5 -right-4 hidden sm:block"
+              style={{ animationDelay: "1.2s" }}
+            >
+              <div className="card-soft flex items-center gap-2 px-3.5 py-2.5">
+                <CalendarDays className="h-5 w-5 text-sage" />
+                <span className="text-sm font-semibold">Live tiap Sabtu</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Stats strip */}
+        <div className="mt-16 grid grid-cols-2 gap-4 border-t border-border pt-10 sm:grid-cols-4">
           {heroStats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
-              className="glass rounded-2xl p-5 text-center"
+              transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
+              className="text-center sm:text-left"
             >
-              <p className="font-display text-2xl font-bold text-gradient sm:text-3xl">
+              <p className="font-display text-3xl font-semibold text-clay-ink">
                 {stat.value}
               </p>
-              <p className="mt-1 text-xs text-muted sm:text-sm">{stat.label}</p>
+              <p className="mt-0.5 text-sm text-muted">{stat.label}</p>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-2 pb-4 text-sm text-muted">
+          <Users className="h-4 w-4" />
+          Dipercaya ribuan siswa dari 34 provinsi
         </div>
       </div>
     </section>

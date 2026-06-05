@@ -32,7 +32,7 @@ export function PageLoader() {
             </motion.div>
             <div className="h-1 w-40 overflow-hidden rounded-full bg-foreground/10">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-sky-400 to-blue-600"
+                className="h-full rounded-full bg-clay"
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
                 transition={{ duration: 1, ease: "easeInOut" }}

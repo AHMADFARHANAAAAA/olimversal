@@ -1,34 +1,33 @@
-# EduOS — Olympiad Training Platform
+# Olimversal — Belajar Olimpiade Jadi Menyenangkan
 
-Landing page modern, premium, dan futuristik untuk program pelatihan Olimpiade
-Sains Nasional (OSN/KSN). Dibangun dengan fokus pada konversi pendaftaran siswa.
+Landing page untuk platform pelatihan Olimpiade Sains Nasional (OSN/KSN).
+Desain **hangat & ramah**: latar krem/kertas, aksen terracotta + sage hijau,
+kartu lembut membulat, perpaduan serif (Fraunces) + sans (Plus Jakarta Sans).
+Sengaja dijauhkan dari look gradient-glass yang generik.
 
 ## Tech Stack
 
 - **Next.js 16** (App Router) + **React 19**
 - **TypeScript** (strict mode)
-- **Tailwind CSS v4** (class-based dark mode)
+- **Tailwind CSS v4** (class-based dark mode, design token warm)
 - **Framer Motion** — animasi & reveal-on-scroll
 - **Lucide Icons** + custom inline brand SVGs
-- **next-themes** — dark/light mode
-- Font: **Inter** + **Plus Jakarta Sans** (`next/font`)
+- **next-themes** — dark/light mode (default terang)
+- Font: **Fraunces** (display) + **Plus Jakarta Sans** (body) via `next/font`
 
-## Fitur
+## Bahasa Desain
 
-- Navbar sticky transparan + blur, mobile menu, dark mode toggle
-- Hero dengan animated aurora background, floating elements, dashboard mockup, & statistik
-- About + timeline perjalanan
-- Grid 8 bidang olimpiade dengan gradient border hover
-- Program/pricing cards dengan glow + featured badge
-- Mentor carousel (scroll-snap)
-- Achievement dengan animated counters
-- Testimoni auto-sliding marquee (glassmorphism)
-- FAQ accordion
-- CTA penutup dengan floating particles
-- Footer multi-kolom
-- Scroll progress indicator, page loader, smooth scrolling
-- SEO + Open Graph metadata, JSON-LD, favicon
-- Responsive mobile-first, accessibility, `prefers-reduced-motion`
+- Palet: krem `#faf5ec` · tinta `#2a2419` · terracotta `#c2603c` · sage `#5f8a6b` · emas `#e0a53c`
+- Highlighter "tulis tangan" pada kata kunci (`.highlight`)
+- Kartu lembut `card-soft` (bukan glassmorphism), sudut membulat besar
+- Tekstur titik halus (`bg-dots`) sebagai pengganti aurora/blob
+
+## Bagian Halaman
+
+Navbar · Hero · Tentang + timeline · Bidang Olimpiade · Program · Mentor
+(carousel) · Prestasi (counter) · Testimoni (grid masonry) · FAQ · CTA · Footer.
+Plus: scroll progress, page loader, reveal-on-scroll, dark/light, SEO + Open
+Graph, JSON-LD, favicon, responsive mobile-first, `prefers-reduced-motion`.
 
 ## Menjalankan
 
@@ -46,14 +45,14 @@ npm run lint
 src/
 ├─ app/                 # layout, page, globals.css (App Router)
 ├─ components/
-│  ├─ ui/               # primitives: button, badge, slot
+│  ├─ ui/               # button, badge, slot
 │  ├─ sections/         # hero, about, fields, programs, mentors,
 │  │                    #   achievements, testimonials, faq, cta
-│  └─ *.tsx             # navbar, footer, reveal, counter, theme, dll.
+│  └─ *.tsx             # navbar, footer, logo, reveal, counter, dll.
 ├─ data/                # site.ts, content.ts (semua copy & dummy data)
 ├─ hooks/               # use-media-query
-└─ lib/                 # utils (cn)
+└─ lib/                 # utils (cn), tone (peta warna hangat)
 ```
 
-Semua konten & data dummy terpusat di `src/data/` agar mudah diedit tanpa
-menyentuh komponen.
+Semua konten & data dummy terpusat di `src/data/`. Catatan: folder proyek masih
+bernama `eduos/` (path repo) — branding aplikasi sepenuhnya **Olimversal**.

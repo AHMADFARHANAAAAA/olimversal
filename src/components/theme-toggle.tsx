@@ -19,7 +19,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label="Ganti tema terang/gelap"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-full glass text-foreground/80 transition-colors hover:text-brand",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-surface text-foreground/75 transition-colors hover:text-clay-ink",
         className
       )}
     >

@@ -1,6 +1,6 @@
 {
-  "name": "eduos",
-  "version": "0.1.0",
+  "name": "olimversal",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

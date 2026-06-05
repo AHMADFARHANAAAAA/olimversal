@@ -29,21 +29,16 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "py-2.5" : "py-4"
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 py-3">
       <nav
         className={cn(
-          "mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 transition-all duration-300 sm:px-6",
+          "mx-3 flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 transition-all duration-300 sm:mx-auto sm:px-5",
           scrolled
-            ? "glass mx-3 h-14 shadow-lg shadow-blue-950/5 sm:mx-6"
-            : "mx-3 h-16 bg-transparent sm:mx-6"
+            ? "h-14 border border-border bg-surface/90 shadow-sm backdrop-blur-sm"
+            : "h-16 border border-transparent bg-transparent"
         )}
       >
-        <a href="#home" aria-label="EduOS beranda">
+        <a href="#home" aria-label="Olimversal beranda">
           <Logo />
         </a>
 
@@ -63,14 +58,14 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href="#contact">Daftar Sekarang</a>
+            <a href="#contact">Gabung</a>
           </Button>
           <button
             type="button"
             aria-label="Buka menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full glass text-foreground lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-surface text-foreground lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -86,7 +81,7 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
             className="mx-3 mt-2 lg:hidden"
           >
-            <div className="glass flex flex-col gap-1 rounded-2xl p-3">
+            <div className="flex flex-col gap-1 rounded-2xl border border-border bg-surface p-3 shadow-lg">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -99,7 +94,7 @@ export function Navbar() {
               ))}
               <Button asChild className="mt-2">
                 <a href="#contact" onClick={() => setOpen(false)}>
-                  Daftar Sekarang
+                  Gabung Sekarang
                 </a>
               </Button>
             </div>

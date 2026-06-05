@@ -16,7 +16,7 @@ export const timeline = [
   {
     year: "2019",
     title: "Awal Mula",
-    desc: "EduOS lahir dari komunitas alumni olimpiade untuk membimbing adik-adik kelas.",
+    desc: "Olimversal lahir dari komunitas alumni olimpiade untuk membimbing adik-adik kelas.",
   },
   {
     year: "2021",
@@ -35,11 +35,13 @@ export const timeline = [
   },
 ];
 
+export type FieldTone = "clay" | "sage" | "ochre";
+
 export type OlympiadField = {
   name: string;
   icon: string; // lucide icon name
   desc: string;
-  gradient: string; // tailwind gradient classes
+  tone: FieldTone;
 };
 
 export const fields: OlympiadField[] = [
@@ -47,49 +49,49 @@ export const fields: OlympiadField[] = [
     name: "Matematika",
     icon: "Sigma",
     desc: "Aljabar, kombinatorik, geometri, dan teori bilangan tingkat olimpiade.",
-    gradient: "from-sky-400 to-blue-600",
+    tone: "clay",
   },
   {
     name: "Fisika",
     icon: "Atom",
     desc: "Mekanika, elektromagnetisme, termodinamika, dan fisika modern.",
-    gradient: "from-cyan-400 to-sky-600",
+    tone: "sage",
   },
   {
     name: "Kimia",
     icon: "FlaskConical",
     desc: "Kimia fisik, anorganik, organik, dan analitik beserta praktikum.",
-    gradient: "from-teal-400 to-cyan-600",
+    tone: "ochre",
   },
   {
     name: "Biologi",
     icon: "Dna",
     desc: "Biologi sel, genetika, ekologi, anatomi, dan fisiologi.",
-    gradient: "from-emerald-400 to-teal-600",
+    tone: "sage",
   },
   {
     name: "Informatika",
     icon: "Binary",
     desc: "Algoritma, struktur data, dan pemecahan masalah kompetitif.",
-    gradient: "from-indigo-400 to-blue-600",
+    tone: "clay",
   },
   {
     name: "Astronomi",
     icon: "Telescope",
     desc: "Astrofisika, mekanika benda langit, dan observasi praktik.",
-    gradient: "from-violet-400 to-indigo-600",
+    tone: "ochre",
   },
   {
     name: "Kebumian",
     icon: "Globe",
     desc: "Geologi, meteorologi, oseanografi, dan astronomi kebumian.",
-    gradient: "from-blue-400 to-cyan-600",
+    tone: "sage",
   },
   {
     name: "Ekonomi",
     icon: "ChartLine",
     desc: "Mikroekonomi, makroekonomi, dan analisis kuantitatif.",
-    gradient: "from-sky-400 to-indigo-600",
+    tone: "clay",
   },
 ];
 
@@ -176,7 +178,7 @@ export type Mentor = {
   achievement: string;
   university: string;
   initials: string;
-  accent: string;
+  tone: FieldTone;
 };
 
 export const mentors: Mentor[] = [
@@ -186,7 +188,7 @@ export const mentors: Mentor[] = [
     achievement: "Medali Emas IMO",
     university: "Alumni ITB",
     initials: "AP",
-    accent: "from-sky-500 to-blue-600",
+    tone: "clay",
   },
   {
     name: "Nadia Salsabila",
@@ -194,7 +196,7 @@ export const mentors: Mentor[] = [
     achievement: "Medali Perak IPhO",
     university: "Alumni UI",
     initials: "NS",
-    accent: "from-cyan-500 to-sky-600",
+    tone: "sage",
   },
   {
     name: "Bayu Setiawan",
@@ -202,7 +204,7 @@ export const mentors: Mentor[] = [
     achievement: "Finalis IOI",
     university: "Alumni UGM",
     initials: "BS",
-    accent: "from-indigo-500 to-blue-600",
+    tone: "ochre",
   },
   {
     name: "Citra Maheswari",
@@ -210,7 +212,7 @@ export const mentors: Mentor[] = [
     achievement: "Medali Emas OSN",
     university: "Alumni ITB",
     initials: "CM",
-    accent: "from-teal-500 to-cyan-600",
+    tone: "clay",
   },
   {
     name: "Reza Aditya",
@@ -218,7 +220,7 @@ export const mentors: Mentor[] = [
     achievement: "Medali Perunggu IBO",
     university: "Alumni UI",
     initials: "RA",
-    accent: "from-emerald-500 to-teal-600",
+    tone: "sage",
   },
   {
     name: "Laras Wulandari",
@@ -226,7 +228,7 @@ export const mentors: Mentor[] = [
     achievement: "Medali Emas OSN",
     university: "Alumni UGM",
     initials: "LW",
-    accent: "from-violet-500 to-indigo-600",
+    tone: "ochre",
   },
 ];
 
@@ -250,7 +252,7 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Metode belajar di EduOS bikin konsep yang dulu rumit jadi masuk akal. Saya akhirnya meraih medali emas OSN Matematika!",
+      "Metode belajar di Olimversal bikin konsep yang dulu rumit jadi masuk akal. Saya akhirnya meraih medali emas OSN Matematika!",
     name: "Dimas Anggara",
     school: "SMAN 8 Jakarta",
     result: "Emas OSN Matematika",
@@ -294,7 +296,7 @@ export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
-    q: "Bagaimana sistem pembelajaran di EduOS?",
+    q: "Bagaimana sistem pembelajaran di Olimversal?",
     a: "Pembelajaran dilakukan secara daring melalui kelas live interaktif, didukung bank soal adaptif, pembahasan video, dan forum diskusi. Setiap materi dirancang bertahap dari dasar hingga tingkat olimpiade.",
   },
   {
@@ -303,7 +305,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Apakah ada sertifikat?",
-    a: "Ya. Setiap siswa yang menyelesaikan program mendapatkan e-sertifikat resmi dari EduOS yang dapat digunakan sebagai portofolio prestasi.",
+    a: "Ya. Setiap siswa yang menyelesaikan program mendapatkan e-sertifikat resmi dari Olimversal yang dapat digunakan sebagai portofolio prestasi.",
   },
   {
     q: "Apakah kelas direkam?",

@@ -12,11 +12,8 @@ interface SectionProps {
 /** Standard vertical rhythm + max width wrapper for page sections. */
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn("scroll-mt-24 py-20 sm:py-28", className)}
-    >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">{children}</div>
+    <section id={id} className={cn("scroll-mt-24 py-20 sm:py-28", className)}>
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">{children}</div>
     </section>
   );
 }
@@ -42,7 +39,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? <Badge>{eyebrow}</Badge> : null}
-      <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+      <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-[2.75rem]">
         {title}
       </h2>
       {description ? (

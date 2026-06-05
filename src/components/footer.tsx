@@ -35,7 +35,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full glass text-foreground/70 transition-colors hover:text-brand"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-foreground/15 bg-surface text-foreground/70 transition-colors hover:text-clay-ink"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -51,7 +51,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-muted transition-colors hover:text-brand"
+                    className="text-sm text-muted transition-colors hover:text-clay-ink"
                   >
                     {link.label}
                   </a>
@@ -68,7 +68,7 @@ export function Footer() {
                 <li key={field.name}>
                   <a
                     href="#bidang"
-                    className="text-sm text-muted transition-colors hover:text-brand"
+                    className="text-sm text-muted transition-colors hover:text-clay-ink"
                   >
                     {field.name}
                   </a>
@@ -84,7 +84,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${site.email}`}
-                  className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-brand"
+                  className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-clay-ink"
                 >
                   <Mail className="h-4 w-4 shrink-0" /> {site.email}
                 </a>
@@ -94,7 +94,7 @@ export function Footer() {
                   href={site.whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-brand"
+                  className="flex items-center gap-2 text-sm text-muted transition-colors hover:text-clay-ink"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" /> {site.whatsapp}
                 </a>
@@ -109,10 +109,10 @@ export function Footer() {
             dilindungi.
           </p>
           <div className="flex gap-5">
-            <a href="#" className="transition-colors hover:text-brand">
+            <a href="#" className="transition-colors hover:text-clay-ink">
               Kebijakan Privasi
             </a>
-            <a href="#" className="transition-colors hover:text-brand">
+            <a href="#" className="transition-colors hover:text-clay-ink">
               Syarat & Ketentuan
             </a>
           </div>
