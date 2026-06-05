@@ -18,7 +18,6 @@ export const site = {
 
 export const navLinks = [
   { label: "Beranda", href: "#home" },
-  { label: "Program", href: "#program" },
   { label: "Bidang", href: "#bidang" },
   { label: "Mentor", href: "#mentor" },
   { label: "Testimoni", href: "#testimoni" },

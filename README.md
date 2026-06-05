@@ -24,8 +24,8 @@ Sengaja dijauhkan dari look gradient-glass yang generik.
 
 ## Bagian Halaman
 
-Navbar · Hero · Tentang + timeline · Bidang Olimpiade · Program · Mentor
-(carousel) · Prestasi (counter) · Testimoni (grid masonry) · FAQ · CTA · Footer.
+Navbar · Hero · Tentang + timeline · Bidang Olimpiade · Mentor (carousel) ·
+Prestasi (counter) · Testimoni (grid masonry) · FAQ · CTA · Footer.
 Plus: scroll progress, page loader, reveal-on-scroll, dark/light, SEO + Open
 Graph, JSON-LD, favicon, responsive mobile-first, `prefers-reduced-motion`.
 
@@ -46,7 +46,7 @@ src/
 ├─ app/                 # layout, page, globals.css (App Router)
 ├─ components/
 │  ├─ ui/               # button, badge, slot
-│  ├─ sections/         # hero, about, fields, programs, mentors,
+│  ├─ sections/         # hero, about, fields, mentors,
 │  │                    #   achievements, testimonials, faq, cta
 │  └─ *.tsx             # navbar, footer, logo, reveal, counter, dll.
 ├─ data/                # site.ts, content.ts (semua copy & dummy data)

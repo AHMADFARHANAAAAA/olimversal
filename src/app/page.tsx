@@ -4,7 +4,6 @@ import { PageLoader } from "@/components/page-loader";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Fields } from "@/components/sections/fields";
-import { Programs } from "@/components/sections/programs";
 import { Mentors } from "@/components/sections/mentors";
 import { Achievements } from "@/components/sections/achievements";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -20,7 +19,6 @@ export default function Home() {
         <Hero />
         <About />
         <Fields />
-        <Programs />
         <Mentors />
         <Achievements />
         <Testimonials />

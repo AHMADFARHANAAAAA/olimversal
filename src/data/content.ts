@@ -95,83 +95,6 @@ export const fields: OlympiadField[] = [
   },
 ];
 
-export type Program = {
-  name: string;
-  price: string;
-  period: string;
-  description: string;
-  duration: string;
-  schedule: string;
-  features: string[];
-  featured?: boolean;
-  cta: string;
-};
-
-export const programs: Program[] = [
-  {
-    name: "Kelas Basic",
-    price: "Rp299rb",
-    period: "/bulan",
-    description: "Fondasi kuat untuk memulai perjalanan olimpiade.",
-    duration: "3 bulan",
-    schedule: "2x / minggu",
-    features: [
-      "Materi dasar terstruktur",
-      "Bank soal 1.000+",
-      "Rekaman kelas",
-      "Forum diskusi komunitas",
-    ],
-    cta: "Pilih Basic",
-  },
-  {
-    name: "Kelas Intensive",
-    price: "Rp699rb",
-    period: "/bulan",
-    description: "Persiapan serius menuju seleksi tingkat provinsi & nasional.",
-    duration: "6 bulan",
-    schedule: "3x / minggu",
-    features: [
-      "Semua fitur Basic",
-      "Pembahasan soal OSN/KSN",
-      "Try out berkala + ranking",
-      "Grup mentoring kecil",
-      "Konsultasi mentor",
-    ],
-    featured: true,
-    cta: "Pilih Intensive",
-  },
-  {
-    name: "Kelas Elite Camp",
-    price: "Rp1,9jt",
-    period: "/batch",
-    description: "Karantina intensif menuju medali nasional.",
-    duration: "2 minggu",
-    schedule: "Harian (camp)",
-    features: [
-      "Pembinaan tatap muka intensif",
-      "Simulasi kompetisi penuh",
-      "Mentor peraih medali",
-      "Materi tingkat lanjut",
-    ],
-    cta: "Pilih Elite Camp",
-  },
-  {
-    name: "Private Mentoring",
-    price: "Rp250rb",
-    period: "/sesi",
-    description: "Bimbingan 1-on-1 sesuai kebutuhan personal.",
-    duration: "Fleksibel",
-    schedule: "Sesuai janji",
-    features: [
-      "Sesi 1-on-1 dengan mentor",
-      "Rencana belajar personal",
-      "Analisis kelemahan mendalam",
-      "Jadwal fleksibel",
-    ],
-    cta: "Pilih Private",
-  },
-];
-
 export type Mentor = {
   name: string;
   field: string;
@@ -313,7 +236,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Berapa biayanya?",
-    a: "Biaya mulai dari Rp299rb/bulan untuk Kelas Basic. Tersedia pula paket Intensive, Elite Camp, dan Private Mentoring. Lihat bagian Program Unggulan untuk detail lengkap.",
+    a: "Biaya mulai dari Rp299rb/bulan, dengan paket Intensive, Elite Camp, dan Private Mentoring. Hubungi kami via WhatsApp untuk rincian harga dan rekomendasi paket yang paling sesuai.",
   },
   {
     q: "Bisakah berkonsultasi dengan mentor?",

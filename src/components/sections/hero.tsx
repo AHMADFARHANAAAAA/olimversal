@@ -86,7 +86,7 @@ export function Hero() {
                 <a href="#contact">Coba kelas gratis</a>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href="#program">Lihat program</a>
+                <a href="#bidang">Lihat bidang</a>
               </Button>
             </motion.div>
           </div>

@@ -22,7 +22,7 @@ export function Fields() {
         {fields.map((field, i) => (
           <Reveal key={field.name} index={i}>
             <a
-              href="#program"
+              href="#contact"
               className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-1 hover:border-clay/40 hover:shadow-[0_18px_40px_-24px_rgba(42,36,25,0.4)]"
             >
               <div className="flex items-center justify-between">
