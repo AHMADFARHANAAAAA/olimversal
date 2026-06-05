@@ -21,8 +21,8 @@ export const tone: Record<
     dot: "bg-sage",
   },
   ochre: {
-    chip: "bg-ochre/18 text-[#9a6a14] dark:text-ochre",
-    icon: "bg-ochre/18 text-[#9a6a14] dark:text-ochre",
+    chip: "bg-ochre/20 text-ochre-ink",
+    icon: "bg-ochre/20 text-ochre-ink",
     solid: "bg-ochre text-[#3a2a08]",
     dot: "bg-ochre",
   },

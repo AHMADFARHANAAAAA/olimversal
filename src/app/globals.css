@@ -1,37 +1,20 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (driven by next-themes adding `.dark` on <html>). */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* ── Warm "paper" palette ──────────────────────────────────────────────── */
+/* ── Warm "paper" palette — light only, brightened ─────────────────────── */
 :root {
-  --background: #faf5ec; /* warm cream paper */
-  --surface: #fffdf8; /* card */
-  --surface-2: #f3ecdd; /* sunken / alt block */
-  --foreground: #2a2419; /* warm ink */
-  --muted: #857a68; /* warm grey */
-  --border: rgba(42, 36, 25, 0.12);
+  --background: #fefcf7; /* airy warm white */
+  --surface: #ffffff; /* card */
+  --surface-2: #f7f1e6; /* sunken / alt block */
+  --foreground: #393021; /* warm ink */
+  --muted: #8c8170; /* warm grey */
+  --border: rgba(57, 48, 33, 0.1);
 
-  --clay: #c2603c; /* terracotta — primary */
-  --clay-ink: #a44e2f;
-  --sage: #5f8a6b; /* sage green — secondary */
-  --sage-ink: #4d7458;
-  --ochre: #e0a53c; /* warm gold — highlight */
-}
-
-.dark {
-  --background: #1d1812; /* espresso */
-  --surface: #271f18;
-  --surface-2: #2f2820;
-  --foreground: #f3e9da; /* warm paper text */
-  --muted: #a99a86;
-  --border: rgba(243, 233, 218, 0.13);
-
-  --clay: #db724d;
-  --clay-ink: #e8855f;
-  --sage: #7faa89;
-  --sage-ink: #93bb9c;
-  --ochre: #eab24e;
+  --clay: #d06a42; /* terracotta — primary (brighter) */
+  --clay-ink: #b9542d;
+  --sage: #6ea07c; /* sage green — secondary (brighter) */
+  --sage-ink: #538162;
+  --ochre: #ecb24a; /* warm gold — highlight (brighter) */
+  --ochre-ink: #9a6a14;
 }
 
 @theme inline {
@@ -46,6 +29,7 @@
   --color-sage: var(--sage);
   --color-sage-ink: var(--sage-ink);
   --color-ochre: var(--ochre);
+  --color-ochre-ink: var(--ochre-ink);
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
@@ -58,6 +42,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  color-scheme: light;
 }
 
 body {
@@ -73,8 +58,8 @@ body {
   background-image: linear-gradient(
     104deg,
     transparent 0.5%,
-    color-mix(in srgb, var(--ochre) 42%, transparent) 1.8%,
-    color-mix(in srgb, var(--ochre) 42%, transparent) 98%,
+    color-mix(in srgb, var(--ochre) 48%, transparent) 1.8%,
+    color-mix(in srgb, var(--ochre) 48%, transparent) 98%,
     transparent 99.5%
   );
   border-radius: 0.2em;
@@ -86,8 +71,8 @@ body {
   background-image: linear-gradient(
     104deg,
     transparent 0.5%,
-    color-mix(in srgb, var(--sage) 34%, transparent) 1.8%,
-    color-mix(in srgb, var(--sage) 34%, transparent) 98%,
+    color-mix(in srgb, var(--sage) 38%, transparent) 1.8%,
+    color-mix(in srgb, var(--sage) 38%, transparent) 98%,
     transparent 99.5%
   );
 }
@@ -97,14 +82,14 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1.5rem;
-  box-shadow: 0 1px 2px rgba(42, 36, 25, 0.04),
-    0 10px 30px -18px rgba(42, 36, 25, 0.25);
+  box-shadow: 0 1px 2px rgba(57, 48, 33, 0.03),
+    0 12px 32px -20px rgba(57, 48, 33, 0.2);
 }
 
 /* Tiny dotted texture for select blocks (very subtle, warm) */
 .bg-dots {
   background-image: radial-gradient(
-    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    color-mix(in srgb, var(--foreground) 12%, transparent) 1px,
     transparent 1.4px
   );
   background-size: 22px 22px;

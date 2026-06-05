@@ -20,7 +20,7 @@ const highlights = [
     icon: GraduationCap,
     title: "Mentor Juara",
     desc: "Dibimbing langsung oleh peraih medali nasional & dunia.",
-    tone: "bg-ochre/18 text-[#9a6a14] dark:text-ochre",
+    tone: "bg-ochre/20 text-ochre-ink",
   },
   {
     icon: Award,
