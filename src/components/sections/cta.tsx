@@ -1,5 +1,6 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { site } from "@/data/site";
 
 export function CTA() {
@@ -24,24 +25,28 @@ export function CTA() {
             persiapannya pada Olimversal. Konsultasi awal sepenuhnya gratis.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button
-              asChild
-              size="lg"
-              className="bg-[#fffdf8] text-clay-ink hover:bg-[#fff7ee]"
+            <a
+              href={site.whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "bg-[#fffdf8] text-clay-ink hover:bg-[#fff7ee]"
+              )}
             >
-              <a href={site.whatsappLink} target="_blank" rel="noreferrer">
-                Daftar sekarang <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              className="border border-[#fffdf8]/35 bg-transparent text-[#fffdf8] hover:bg-[#fffdf8]/10"
+              Daftar sekarang <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={site.whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "border border-[#fffdf8]/35 bg-transparent text-[#fffdf8] hover:bg-[#fffdf8]/10"
+              )}
             >
-              <a href={site.whatsappLink} target="_blank" rel="noreferrer">
-                <MessageCircle className="h-4 w-4" /> Konsultasi gratis
-              </a>
-            </Button>
+              <MessageCircle className="h-4 w-4" /> Konsultasi gratis
+            </a>
           </div>
         </div>
       </div>
